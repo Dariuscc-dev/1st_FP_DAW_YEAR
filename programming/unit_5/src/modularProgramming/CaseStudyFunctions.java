@@ -9,11 +9,8 @@ public class CaseStudyFunctions {
 		System.out.println("Parse 3 numbers that you´d like to make an average of =");
 		
 		Scanner keyboard = new Scanner (System.in);
-		double a = keyboard.nextDouble();
-		double b = keyboard.nextDouble();
-		double c = keyboard.nextDouble();
 		
-		double averageOfThese3 = averageOfThese3(a,b,c);
+		double averageOfThese3 = averageOfThese3(keyboard);
 		System.out.println("The average of the three numbers parsed is = " + averageOfThese3);
 		
 		keyboard.nextLine();
@@ -27,8 +24,11 @@ public class CaseStudyFunctions {
 
 	// Function to ask for 3 numbers that we want to calculate the average of.
 	
-	public static double averageOfThese3(double a, double b, double c) {
-		return ((a + b + c)/3);
+	public static double averageOfThese3(Scanner keyboard) {
+		double a = keyboard.nextDouble();
+		double b = keyboard.nextDouble();
+		double c = keyboard.nextDouble();
+		return	((a+b+c)/3);
 	}
 	
 	public static void parseName(String name) {
