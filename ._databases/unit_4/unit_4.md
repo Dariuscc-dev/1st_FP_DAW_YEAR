@@ -479,3 +479,15 @@ The reflexive relationship is solved by propagating the student's own PK under a
 <img width="1024" height="520" alt="image" src="https://github.com/user-attachments/assets/14b84b43-8e9a-4ed5-aa9a-9abd65171cc8" />
 
 <img width="1024" height="572" alt="image" src="https://github.com/user-attachments/assets/7a914056-a938-451f-b019-d6f2c0efed9d" />
+
+-----------------------------------
+
+<img width="1580" height="656" alt="image" src="https://github.com/user-attachments/assets/7151fb28-a9c7-47e1-a244-0207653a00e5" />
+
+<img width="896" height="1200" alt="image" src="https://github.com/user-attachments/assets/7ffafe07-b3c6-485e-8905-119bde506e6f" />
+
+-----------------------------------
+
+<img width="1594" height="672" alt="image" src="https://github.com/user-attachments/assets/19c451e0-d9f9-4e03-8f89-2ce5104e752a" />
+
+<img width="896" height="1200" alt="image" src="https://github.com/user-attachments/assets/6329c443-13b0-4327-a453-8dff543c65ff" />
