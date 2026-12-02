@@ -1,21 +1,79 @@
 # Unit 1: Software Development
 
-## Overview & Contents
-What software is, how it runs, how it's developed and which models are used.
+What software is, how it is developed, and which development models are used.
 
-- Block 1: Software, programs and algorithms
-- Block 2: Programming languages and their classification
-- Block 3: From source code to executable (compilers, interpreters, virtual machines)
-- Block 4: Stages of application development
-- Block 5: Development models
-- Block 6: Agile methodologies, Scrum and development tools
-- Cheat Sheet, Exam Checklist
+## Contents
+
+- Software, programs and algorithms
+- Programming languages and their classification
+- Execution (source code, object code, executables and virtual machines)
+- Stages of application development
+- Development models and Agile methodologies
+- Scrum and development tools
+
+## Software, programs and algorithms
+
+A computer program and software are not the same thing.
+
+A computer program is a set of instructions and data, written in a specific programming language, that solves a problem.
+
+Software is a broader concept: a combination of programs, procedures, documentation, rules, data, images, icons and configuration files.
+
+In a computer system we also distinguish between hardware (the physical parts you can touch), software (what gets executed) and peopleware (the people who create, use and maintain the system).
+
+Software can be classified as system software, application software or support (development) software.
+
+An algorithm must be finite, ordered (a logical sequence of steps) and precise.
+
+Algorithms can be represented in natural language, pseudocode or diagrams.
+
+## Programming languages and their classification
+
+- Programming languages are a subset of computer languages; not every computer language is a programming language.
+- By level of abstraction: from 1GL to 5GL, 5GL being the most abstract.
+- By purpose: general-purpose or domain-specific (for example, R is specialized in statistics).
+- By how they are executed: compiled, interpreted or mixed (bytecode).
+- By paradigm: imperative or declarative.
+- By where the code runs: front-end, back-end or full-stack.
+
+## Execution
+
+To go from source code to object code we use compilers or interpreters.
+
+In general there are four phases: writing the source code, compiling it into object code, linking it with the required libraries (or generating bytecode, in the case of Java), and finally executing it.
+
+Virtual machines can virtualize either full systems or single processes.
+
+A cross-platform application can be achieved by design, through virtual machines, through the web, or by building adapted versions of the application for each platform.
+
+Software can be open source, where you can read, modify and learn from the source code, or proprietary, where you only get the executable and not the source code.
+
+## Stages of application development
+
+Analysis, design, coding, deployment and maintenance.
+
+## Development models
+
+- Waterfall: analysis, design, coding, deployment and maintenance. Each phase must be finished before moving on to the next one.
+- Prototyping: initial idea, prototype, client validation, real development.
+- Iterative: iteration 1, iteration 2, iteration 3, final product.
+- Spiral: repeated cycles of analysis, design, development and evaluation.
+
+## Agile and Scrum
+
+Agile methodologies focus on building solutions in short cycles, getting feedback from stakeholders, and quickly adjusting the work to what matters most to them.
+
+Scrum artifacts and events: product backlog, sprint planning, sprint backlog, daily scrum, sprint review and sprint retrospective.
+
+Key Scrum roles: Scrum Master, Product Owner and the development team.
 
 ---
 
-## Block 1: Software, Programs and Algorithms
+## Detailed Notes (from the class presentation)
 
-### Program ≠ software
+### Block 1: Software, Programs and Algorithms
+
+#### Program ≠ software
 
 | Program | Software |
 | :--- | :--- |
@@ -23,7 +81,7 @@ What software is, how it runs, how it's developed and which models are used.
 
 > Example: a notes app isn't just the program; it also includes icons, config files, help, saved data and documentation. A program is part of the software, not the other way round.
 
-### A computer system has three parts
+#### A computer system has three parts
 
 | Part | What it is | Examples |
 | :--- | :--- | :--- |
@@ -31,7 +89,7 @@ What software is, how it runs, how it's developed and which models are used.
 | Software | The logical part (it runs) | OS, IDE, compiler, browser |
 | Peopleware | The people | Developers, users, technicians, teachers |
 
-### Types of software
+#### Types of software
 
 | Type | Purpose | Examples |
 | :--- | :--- | :--- |
@@ -39,7 +97,7 @@ What software is, how it runs, how it's developed and which models are used.
 | Application | Helps the user do concrete tasks | Word processor, spreadsheet, browser |
 | Support (development) | Builds and maintains other programs | Compilers, interpreters, editors, IDEs (Eclipse, VS Code) |
 
-### Algorithms
+#### Algorithms
 A finite sequence of well-defined steps to solve a problem.
 
 | Property | Meaning |
@@ -58,7 +116,7 @@ else
 
 A program codes an algorithm in a specific language.
 
-### Representing algorithms
+#### Representing algorithms
 
 | Form | Advantage | Risk / note |
 | :--- | :--- | :--- |
@@ -68,11 +126,11 @@ A program codes an algorithm in a specific language.
 
 ---
 
-## Block 2: Programming Languages
+### Block 2: Programming Languages
 A programming language is an artificial language for writing programs (Java, Python, C, PHP, JavaScript).
 Not every computer language is a programming language: XML, HTML, YAML and JSON structure data but don't express algorithms.
 
-### Classifications
+#### Classifications
 
 | Criterion | Types | Examples |
 | :--- | :--- | :--- |
@@ -96,9 +154,9 @@ students.filter(s => s.grade >= 5)
 
 ---
 
-## Block 3: From Source Code to Executable
+### Block 3: From Source Code to Executable
 
-### Compiler vs interpreter
+#### Compiler vs interpreter
 
 | Compiler | Interpreter |
 | :--- | :--- |
@@ -108,7 +166,7 @@ students.filter(s => s.grade >= 5)
 
 > Compiling isn't running: compiling translates, running starts the program.
 
-### Process
+#### Process
 1. **Editing** → source code (`.java`, `.c`, `.py`)
 2. **Compiling** → object code (machine code or bytecode)
 3. **Linking** → adds libraries
@@ -116,7 +174,7 @@ students.filter(s => s.grade >= 5)
 
 Object code isn't always the final executable: it may need linking.
 
-### Virtual machines
+#### Virtual machines
 
 | System VM | Process VM |
 | :--- | :--- |
@@ -130,10 +188,10 @@ Java:  .java → compiler → bytecode → JVM
 
 Intermediate code is neither source nor native executable: it needs a VM. That's why Java is cross-platform.
 
-### Cross-platform
+#### Cross-platform
 Platform = device + OS. A cross-platform app (Firefox, LibreOffice, GIMP) runs on several, achieved by design, via a VM, via the web or with adapted versions.
 
-### Open source vs proprietary
+#### Open source vs proprietary
 
 | Free / open source | Proprietary |
 | :--- | :--- |
@@ -141,7 +199,7 @@ Platform = device + OS. A cross-platform app (Firefox, LibreOffice, GIMP) runs o
 
 ---
 
-## Block 4: Stages of Development
+### Block 4: Stages of Development
 
 | Stage | Question | Content |
 | :--- | :--- | :--- |
@@ -153,7 +211,7 @@ Platform = device + OS. A cross-platform app (Firefox, LibreOffice, GIMP) runs o
 
 > "The system must let users reserve books" = analysis. "We'll use a `Reservation` class with `startDate` and `endDate`" = design.
 
-### Types of maintenance
+#### Types of maintenance
 
 | Type | Does | Example |
 | :--- | :--- | :--- |
@@ -163,7 +221,7 @@ Platform = device + OS. A cross-platform app (Firefox, LibreOffice, GIMP) runs o
 
 ---
 
-## Block 5: Development Models
+### Block 5: Development Models
 
 | Model | Idea | Pros / cons |
 | :--- | :--- | :--- |
@@ -174,12 +232,12 @@ Platform = device + OS. A cross-platform app (Firefox, LibreOffice, GIMP) runs o
 
 ---
 
-## Block 6: Agile, Scrum and Tools
+### Block 6: Agile, Scrum and Tools
 
-### Agile
+#### Agile
 Requirements change, so the work is done in small blocks that add value and are reviewed often, with frequent client feedback and deliveries. Agile is not improvising: it's planning in short cycles and adapting with discipline.
 
-### Scrum
+#### Scrum
 Requirements aren't fully closed. The project is split into small tasks with goals inside **sprints** (usually 2 weeks, max about a month).
 
 | Role | Responsibility |
@@ -197,14 +255,14 @@ Requirements aren't fully closed. The project is split into small tasks with goa
 | Sprint Review | Shows what was built (looks at the product) |
 | Retrospective | Improves how the team works (looks at the team) |
 
-### Development tools
+#### Development tools
 An IDE is evaluated by how it supports: language and libraries, project organization and dependencies, debugging (breakpoints, variables), version control (Git), testing and extensions.
 
 > Justify a tool with real needs: "VS Code fits a Node backend because it integrates terminal, extensions, debugging and Git."
 
 ---
 
-## Cheat Sheet
+### Cheat Sheet
 
 | Concept | Key point |
 | :--- | :--- |
@@ -219,7 +277,7 @@ An IDE is evaluated by how it supports: language and libraries, project organiza
 
 ---
 
-## Exam Checklist
+### Exam Checklist
 - [ ] Explain program vs software and hardware/software/peopleware.
 - [ ] Classify software into system, application and support with examples.
 - [ ] Define algorithm and its properties; represent one in pseudocode.
