@@ -114,3 +114,50 @@ There are methods to convert a binary number to decimal and the other way around
 ![Binary to Decimal](https://media.geeksforgeeks.org/wp-content/uploads/20211220193034/binary2.PNG "Binary to Decimal")
 
 ![Decimal to binary](https://files.prepinsta.com/wp-content/uploads/2022/01/Decimal-to-Binary-in-C-Program.png "Decimal to binary")
+
+### Binary ↔ decimal
+- **Binary → decimal:** each position is a power of 2 (right to left: 2⁰, 2¹, 2², 2³...).
+  `1101₂ = 1·2³ + 1·2² + 0·2¹ + 1·2⁰ = 8 + 4 + 0 + 1 = 13₁₀`
+- **Decimal → binary:** divide by 2 repeatedly and read the remainders from bottom to top (or break the number into powers of 2).
+  `13 / 2 = 6 r1 · 6 / 2 = 3 r0 · 3 / 2 = 1 r1 · 1 / 2 = 0 r1 → 1101₂`
+
+---
+
+## Cheat Sheet
+
+| Concept | Key point |
+| :--- | :--- |
+| Computer system | Hardware + software + people (firmware = software inside hardware, e.g. BIOS) |
+| Von Neumann | CPU (CU + ALU + registers), memory, I/O unit, buses |
+| Control unit | Interprets instructions, sends orders, handles interrupts |
+| ALU | Arithmetic (+, −, ×) and logic (AND, OR, NOT) operations |
+| Buses | Data, address, control |
+| Memory pyramid | Registers → cache L1/L2/L3 → RAM → secondary storage |
+| RAM vs secondary | Volatile vs persistent |
+| Software by purpose | System, application, programming + data |
+| Free vs freeware | Freedoms vs just free of charge |
+| 1 byte | 8 bits |
+
+---
+
+## Solved Exercises
+1. **RAM vs secondary memory?** RAM is temporary and volatile; secondary memory is persistent.
+2. **Three types of buses?** Data, address and control.
+3. **What does the control unit do?** Governs and coordinates operations with control signals.
+4. **Convert 101101₂ to decimal.** 32 + 8 + 4 + 1 = **45₁₀**.
+5. **Bits in a byte?** 8.
+6. **System vs application software?** System runs the computer and manages hardware; application does concrete tasks for the user.
+7. **What makes a program free software?** The user has the four freedoms defined by the FSF (use, study, share, modify).
+8. **Freeware vs free software?** Freeware is about price (free of charge); free software is about freedoms.
+
+---
+
+## Exam Checklist
+- [ ] Describe the three parts of a computer system and what firmware is.
+- [ ] Draw and explain the von Neumann architecture.
+- [ ] Explain the functions of the control unit and the ALU, and the ALU registers.
+- [ ] Explain the memory hierarchy and the main CPU registers (PC, IR, ACC, SR, MAR, MDR).
+- [ ] Name the three buses and what each one carries.
+- [ ] Describe the instruction cycle (fetch, decode, execute).
+- [ ] Classify software by purpose and by license (free, open source, freeware, shareware, public domain).
+- [ ] Convert between binary and decimal.
