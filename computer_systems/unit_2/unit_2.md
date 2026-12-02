@@ -151,3 +151,63 @@ Types of connectors:
 - **Input Devices:** Mechanical keyboard, optical mouse, scanner.
 - **Output Devices:** OLED monitor, speakers, laser printer.
 - **Mixed Input/Output (I/O) Devices:** External NVMe SSD, Wi-Fi router, touch screen.
+---
+
+## Reference Tables
+
+### Motherboard form factors
+
+| Form factor | Size | Main use |
+| :--- | :--- | :--- |
+| E-ATX | 30.5 × 33 cm | Servers and workstations (several CPUs, more RAM) |
+| ATX | 30.5 × 22.4 cm | Standard desktop and gaming |
+| Micro-ATX | 24.4 × 24.4 cm | Office and compact PCs (fits ATX cases) |
+| Mini-ITX | 17 × 17 cm | Mini-PCs, HTPC, embedded systems |
+| Laptops | Proprietary | No commercial standard |
+
+### DDR generations
+
+| Generation | Year | Frequency | Voltage | Module capacity | Pins | Max CL |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| DDR | 1996 | 266-400 MHz | 2.5 V | 128 MB - 1 GB | 184 | CL4 |
+| DDR2 | 2004 | 400-1200 MHz | 1.8 V | 256 MB - 4 GB | 240 | CL6 |
+| DDR3 | 2008 | 800-2600 MHz | 1.5 V | 1 - 8 GB | 240 | CL13 |
+| DDR4 | 2014 | 1600-4600 MHz | 1.2 V | 8 - 64 GB | 288 | CL19 |
+
+### Video connectors
+
+| Connector | Signal |
+| :--- | :--- |
+| HDMI | Digital audio + video in HD |
+| DisplayPort | Digital, high-resolution monitors |
+| DVI | Transition between VGA and HDMI (digital/analog) |
+| VGA | Analog, being phased out |
+
+---
+
+## Cheat Sheet
+
+| Concept | Key point |
+| :--- | :--- |
+| Form factor | Sets board size; ATX (Intel) and ITX (VIA) families |
+| Chipset | Old: northbridge + southbridge. Now: CPU has memory controller + PCIe x16, PCH/FCH handles the rest |
+| Socket | LGA (pins on the board, Intel) vs PGA (pins on the CPU, classic AMD) |
+| Cache | L1 fastest/smallest, L3 slowest/largest |
+| TDP | Max heat the cooling must dissipate (W) |
+| CISC vs RISC | x86 complex instructions vs ARM simple, low power |
+| DRAM vs SRAM | Needs refresh (main RAM) vs no refresh (cache) |
+| ROM family | ROM, PROM, EPROM (UV), EEPROM (electrical) |
+| DAS / NAS / SAN | Direct disk / network file server / block-level storage network |
+
+---
+
+## Exam Checklist
+- [ ] Name the form factors and their uses.
+- [ ] Explain the chipset (old vs modern) and socket types.
+- [ ] Identify RAM slots, dual/quad channel, PCIe slots and connectors.
+- [ ] Describe CPU features: registers, cache levels, frequency, MIPS, FLOPS, TDP, cores, threads, 32/64 bits.
+- [ ] Compare CISC and RISC, Intel and AMD.
+- [ ] Explain RAM parameters (capacity, frequency, bus width, CAS latency) and DRAM vs SRAM.
+- [ ] Know the DDR generations and ROM types.
+- [ ] Compare HDD, SSD, NVMe and optical storage; explain DAS, NAS and SAN.
+- [ ] Name expansion cards and classify peripherals.
