@@ -1,19 +1,68 @@
-# Unit 1: Information Storage Systems
+# Information Storage Systems
 
-## Overview & Contents
-Why databases exist: from communication systems and information systems to files, storage media, databases and DBMS.
+## Contents
 
 - Communication systems
 - Information systems
-- File systems (types and organization)
+- File systems
 - Storage media
-- Databases and their types
-- Database management systems (DBMS)
-- Cheat Sheet, Exam Checklist
+- Databases
+- Database management systems
+
+## Communication systems
+
+As the amount of data and the demand for faster access kept growing, a better solution was needed.
+Information systems were proposed as that solution.
+
+## Information systems
+
+An information system is a set of organized elements that relate to each other according to certain rules.
+
+Basic functions: data gathering, data storage, data processing, and data elaboration and presentation.
+
+Components of an information system: data, hardware, software and peopleware.
+
+## File systems
+
+A file is a set of organized and stored data, kept so it can be consulted or used later on.
+
+Operations you can perform on a file: open, close, read, write, seek and eof (end of file).
+
+Files can be classified by their storage format: plain text or binary.
+
+Or by their internal organization: sequential, direct/random access, or indexed.
+
+## Storage media
+
+Data can be stored on many types of storage units. Here I only list permanent (non-volatile) storage: SSD, USB flash drives, SD and microSD cards, HDD, SSHD, floppy disks, CD, DVD, Blu-ray, magnetic tapes, etc.
+
+## Databases
+
+Databases are designed to be usable from any application or environment. What matters most is the stored information itself.
+They focus on the data, not on the process.
+They also aim to minimize redundancy.
+
+Types of databases: hierarchical, network, relational, object-oriented, and object-relational.
+
+## Database management systems
+
+Characteristics of a DBMS:
+
+- Data independence: the underlying data can change without having to modify the applications that use it.
+- Minimal redundancy.
+- Consistency.
+- Security.
+- Integrity.
+- Makes it easier to create data backups.
+- Manages concurrent access from multiple users and acts as a central control point to prevent inconsistencies in the database.
+
+With a DBMS you can create and administer data structures, manipulate data, use recovery tools, make backups, and import and export data.
 
 ---
 
-## Communication systems
+## Detailed Notes (from the class presentation)
+
+### Communication systems
 A communication system is a set of elements that allow information to be sent from one point to another.
 
 - Data is a key asset for companies and society.
@@ -23,16 +72,16 @@ A communication system is a set of elements that allow information to be sent fr
 
 ---
 
-## Information systems
+### Information systems
 An information system (IS) is a set of elements related to each other in an orderly way, following certain rules.
 
-### Basic functions
+#### Basic functions
 1. Data gathering
 2. Data storage
 3. Data processing
 4. Data elaboration and presentation
 
-### Components
+#### Components
 
 | Component | What it is |
 | :--- | :--- |
@@ -43,10 +92,10 @@ An information system (IS) is a set of elements related to each other in an orde
 
 ---
 
-## File systems
+### File systems
 A **file** is a set of organized data stored to be consulted and used later.
 
-### File operations
+#### File operations
 
 | Operation | Meaning |
 | :--- | :--- |
@@ -57,7 +106,7 @@ A **file** is a set of organized data stored to be consulted and used later.
 | `seek` | Move to a position |
 | `eof` | End of file |
 
-### Types by storage format
+#### Types by storage format
 
 | Plain (text) | Binary |
 | :--- | :--- |
@@ -65,7 +114,7 @@ A **file** is a set of organized data stored to be consulted and used later.
 | Readable with a text editor (Notepad, vi) | Unreadable in a text editor |
 | `.txt`, `.csv`, `.html` | Executables, `.docx`, `.pptx`, `.jpg`, `.mp3`, `.avi`, `.dll` |
 
-### Types by internal organization
+#### Types by internal organization
 
 | Organization | How it works | Pros / cons |
 | :--- | :--- | :--- |
@@ -75,19 +124,19 @@ A **file** is a set of organized data stored to be consulted and used later.
 
 ---
 
-## Storage media
+### Storage media
 Permanent (non-volatile) storage: HDD, SSD, SSHD, USB flash drives, SD/microSD cards, floppy disks, CD, DVD, Blu-ray, magnetic tapes, etc.
 
 ---
 
-## Databases
+### Databases
 A database is a set of data organized so you can quickly get different types of information.
 
 - A physical design valid for **all** applications of an organization.
 - Focus on the **data**, not the process: storage is independent of the applications that use it.
 - Redundancy is removed and sharing information between applications is easier.
 
-### Types (by how data is related)
+#### Types (by how data is related)
 
 | Model | Structure |
 | :--- | :--- |
@@ -99,10 +148,10 @@ A database is a set of data organized so you can quickly get different types of 
 
 ---
 
-## Database management systems (DBMS)
+### Database management systems (DBMS)
 A DBMS (SGBD in Spanish) is software that lets users process, describe, administer and retrieve the data stored in a database.
 
-### Characteristics
+#### Characteristics
 
 | Characteristic | Meaning |
 | :--- | :--- |
@@ -114,7 +163,7 @@ A DBMS (SGBD in Spanish) is software that lets users process, describe, administ
 | Backup and recovery | Efficient backups of the data |
 | Concurrency control | Many users at the same time without inconsistencies |
 
-### Tools
+#### Tools
 - Create and administer the physical storage structure.
 - Manipulate data (insert, update, delete, query).
 - Recovery tools.
@@ -123,7 +172,7 @@ A DBMS (SGBD in Spanish) is software that lets users process, describe, administ
 
 ---
 
-## Cheat Sheet
+### Cheat Sheet
 
 | Concept | Key point |
 | :--- | :--- |
@@ -138,7 +187,7 @@ A DBMS (SGBD in Spanish) is software that lets users process, describe, administ
 
 ---
 
-## Exam Checklist
+### Exam Checklist
 - [ ] Define communication system and information system.
 - [ ] List the 4 functions and 4 components of an IS.
 - [ ] List the file operations.
