@@ -1,18 +1,95 @@
-# Unit 1: Characteristics of Markup Languages
+# Characteristics of Markup Languages
 
-## Overview & Contents
-What markup languages are, their basic concepts, how they evolved (SGML → HTML → XML), the basics of XML and namespaces.
+## Contents
 
-- Block 1: Markup languages (definition, types, features)
-- Block 2: Basic concepts (tags, elements, attributes, metadata)
-- Block 3: Evolution: SGML, HTML and XML
-- Block 4: Introduction to XML (structure, rules, entities, well-formed vs valid)
-- Block 5: Namespaces
-- Cheat Sheet, Common Mistakes, Exam Checklist
+- Markup languages
+- Basic concepts
+- Evolution
+- Introduction to XML
+- Namespaces
+
+## Markup languages
+
+A markup language adds marks (tags) to content. This lets you separate the parts of a document, say what each part means, and define how it should be displayed.
+
+It is not a programming language.
+
+Some examples: HTML, XML, Markdown...
+
+```xml
+<planetEarth>
+    <age>4.5 billion years</age>
+    <diameter unit="kilometers">12800</diameter>
+</planetEarth>
+```
+
+Types of markup languages: presentational, procedural, descriptive (semantic), and lightweight markup languages (LML).
+
+## Basic concepts
+
+Main features: plain text, embedded markup, intuitive elements and versatility.
+
+The 5 parts of a markup language: content, tags/marks, elements, attributes and metadata.
+
+An empty element has no content.
+
+Metadata can describe things like the author, the character set (charset) and a description.
+
+## Evolution of markup languages
+
+Most modern markup languages come from a common origin: SGML.
+SGML is very powerful, but also very complex.
+
+An SGML document has an SGML declaration, a DTD, the document instance and a parser.
+
+HTML is the language of the web and is based on SGML.
+
+XML is today the most widely used alternative to SGML. It is still powerful, but much less complex.
+
+XML is extensible, descriptive, independent from presentation, interoperable, strict and open.
+
+## Introduction to XML
+
+The parts of an XML document are the prolog, the DOCTYPE declaration and the body.
+
+XML has a set of minimum rules (well-formedness), and it also has special characters and entities.
+
+Comments are written between `<!--` and `-->`.
+
+Namespaces prevent conflicts when the same name means different things.
+
+```xml
+<earthdata
+    xmlns:water="https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+    xmlns:wood="https://eu.usatoday.com/story/news/2015/09/02/earth-three-trillion-trees/71578324/">
+</earthdata>
+```
+
+Example of namespaces with prefixes:
+
+```xml
+<earthdata
+    xmlns:wtr="https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+    xmlns:wd="https://eu.usatoday.com/story/news/2015/09/02/earth-three-trillion-trees/71578324/">
+
+    <wtr:water>
+        <wtr:amount unit="liters">1.386 × 10²¹</wtr:amount>
+    </wtr:water>
+
+    <wd:wood>
+        <wd:amount unit="trees">3 × 10¹²</wd:amount>
+    </wd:wood>
+
+</earthdata>
+```
+
+In this example, both elements are called "amount", but there is no conflict because each one belongs to a different namespace.
 
 ---
 
-## Block 1: Markup Languages
+## Detailed Notes (from the class presentation)
+
+### Block 1: Markup Languages
 A markup language adds coding (marks/tags) to content to say which parts a document has, what each part means or how it should be shown.
 
 ```xml
@@ -24,7 +101,7 @@ A markup language adds coding (marks/tags) to content to say which parts a docum
 
 The marks are not the main text: they are extra information so an application can interpret the text.
 
-### Markup language ≠ programming language
+#### Markup language ≠ programming language
 
 | Markup language | Programming language |
 | :--- | :--- |
@@ -35,7 +112,7 @@ The marks are not the main text: they are extra information so an application ca
 
 > A markup language *labels* information; a programming language *orders* actions.
 
-### Types
+#### Types
 
 | Type | What it does | Examples |
 | :--- | :--- | :--- |
@@ -44,7 +121,7 @@ The marks are not the main text: they are extra information so an application ca
 | Descriptive / semantic | Describes text fragments without fixing presentation | SGML, XML |
 | Lightweight (LML) | Simple markup, plain text, small | Markdown, reStructuredText, Textile |
 
-### Which one when
+#### Which one when
 
 | Scenario | Choice | Why |
 | :--- | :--- | :--- |
@@ -53,7 +130,7 @@ The marks are not the main text: they are extra information so an application ca
 | Quick project docs | Markdown | Light, readable, easy to version |
 | Technical doc with precise layout | LaTeX | Full control of the result |
 
-### General features
+#### General features
 - **Plain text:** opened with any editor, portable.
 - **Embedded marks:** the markup sits inside the content.
 - **Intuitive elements:** documents adapted to each use.
@@ -61,7 +138,7 @@ The marks are not the main text: they are extra information so an application ca
 
 ---
 
-## Block 2: Basic Concepts
+### Block 2: Basic Concepts
 
 | Concept | Meaning | Example |
 | :--- | :--- | :--- |
@@ -71,7 +148,7 @@ The marks are not the main text: they are extra information so an application ca
 | Attribute | Property inside a tag | `lang="en"` |
 | Metadata | Data about other data | `<meta charset="utf-8">` |
 
-### Tags
+#### Tags
 
 | Tag | Form | Example |
 | :--- | :--- | :--- |
@@ -81,7 +158,7 @@ The marks are not the main text: they are extra information so an application ca
 
 An empty element has no content (e.g. `<br>` in HTML).
 
-### Attributes rules
+#### Attributes rules
 - Go inside the opening tag (or an empty tag), never in the closing tag.
 - Written as `name="value"` or `name='value'`.
 - Several attributes are separated by spaces; order doesn't matter.
@@ -101,9 +178,9 @@ An empty element has no content (e.g. `<br>` in HTML).
 
 ---
 
-## Block 3: Evolution: SGML, HTML, XML
+### Block 3: Evolution: SGML, HTML, XML
 
-### SGML: the common origin
+#### SGML: the common origin
 SGML is a **metalanguage** (used to define other markup languages), an international non-proprietary standard to manage and exchange documents independently of hardware, software or OS.
 - Descriptive coding.
 - Introduces the concept of **document type**.
@@ -117,7 +194,7 @@ SGML is a **metalanguage** (used to define other markup languages), an internati
 | Document instance | The actual document (text + markup following the DTD) |
 | Parser | Checks rules and validates the document |
 
-### HTML
+#### HTML
 Based on SGML but much simpler. Built to structure and show linked documents on the web with a limited set of tags.
 
 | Pros | Limits |
@@ -128,7 +205,7 @@ Based on SGML but much simpler. Built to structure and show linked documents on 
 
 > HTML **presents** data. XML **stores and transfers** data.
 
-### XML
+#### XML
 A simpler alternative to SGML that keeps its power. A descriptive metalanguage that lets you create your own tags.
 
 ```xml
@@ -149,7 +226,7 @@ A simpler alternative to SGML that keeps its power. A descriptive metalanguage t
 
 Uses: data exchange, storage, configuration, technical docs, app integration, MathML, RDF, XSL.
 
-### XML vs HTML
+#### XML vs HTML
 
 | XML | HTML |
 | :--- | :--- |
@@ -160,7 +237,7 @@ Uses: data exchange, storage, configuration, technical docs, app integration, Ma
 | Keeps whitespace | Doesn't keep whitespace the same way |
 | Case-sensitive | Tags aren't case-sensitive |
 
-### XML vs SGML
+#### XML vs SGML
 
 | SGML | XML |
 | :--- | :--- |
@@ -171,9 +248,9 @@ Uses: data exchange, storage, configuration, technical docs, app integration, Ma
 
 ---
 
-## Block 4: Introduction to XML
+### Block 4: Introduction to XML
 
-### Parts of an XML document
+#### Parts of an XML document
 
 | Part | Content | Example |
 | :--- | :--- | :--- |
@@ -194,7 +271,7 @@ Uses: data exchange, storage, configuration, technical docs, app integration, Ma
 
 `<book>` is the root; `<title>`, `<author>`, `<publisher>`, `<pages>` are children. In `<title id="XML">`, `title` is the element, `id` the attribute, `XML` the value.
 
-### Minimum rules
+#### Minimum rules
 
 | Names | Structure |
 | :--- | :--- |
@@ -209,7 +286,7 @@ Uses: data exchange, storage, configuration, technical docs, app integration, Ma
 
 Attributes: inside the opening tag, values in quotes, not repeated in the same element.
 
-### Entities
+#### Entities
 
 | Character | Entity |
 | :--- | :--- |
@@ -224,7 +301,7 @@ Attributes: inside the opening tag, values in quotes, not repeated in the same e
 <company>Design &amp; Data</company>
 ```
 
-### Comments
+#### Comments
 `<!-- ... -->`, for humans, ignored by the parser. Never inside a tag or another comment.
 
 ```xml
@@ -234,7 +311,7 @@ Attributes: inside the opening tag, values in quotes, not repeated in the same e
 </student>
 ```
 
-### Well-formed vs valid
+#### Well-formed vs valid
 
 | Well-formed | Valid |
 | :--- | :--- |
@@ -245,7 +322,7 @@ Attributes: inside the opening tag, values in quotes, not repeated in the same e
 
 ---
 
-## Block 5: Namespaces
+### Block 5: Namespaces
 The same name can mean different things (a country's *capital* vs financial *capital*). Namespaces give each vocabulary its own identity.
 
 ```xml
@@ -274,7 +351,7 @@ Both elements are called `amount`, but there's no conflict: each belongs to a di
 
 ---
 
-## Cheat Sheet
+### Cheat Sheet
 
 | Concept | Key point |
 | :--- | :--- |
@@ -290,7 +367,7 @@ Both elements are called `amount`, but there's no conflict: each belongs to a di
 
 ---
 
-## Common Mistakes
+### Common Mistakes
 
 | Mistake | Fix |
 | :--- | :--- |
@@ -303,7 +380,7 @@ Both elements are called `amount`, but there's no conflict: each belongs to a di
 
 ---
 
-## Exam Checklist
+### Exam Checklist
 - [ ] Define markup language and tell it apart from a programming language and a metalanguage.
 - [ ] Classify markup languages with examples and justify the type.
 - [ ] Identify root, children, content, attributes and entities in an XML fragment.
