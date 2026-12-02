@@ -310,3 +310,22 @@ li:last-child {
 p:not(.important):not(.very_important) {
   color: var(--text-secondary);
 }
+
+/* ==========================================================================
+   We can use media queries to adjust font sizes for smaller screens, ensuring readability across devices.
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+  p { font-size: 12px; }
+}
+
+@media (max-width: 768px) {
+
+  p { font-size: 16px; }
+}
+
+@media (max-width: 1024px) {
+
+  p { font-size: 18px; }
+}
