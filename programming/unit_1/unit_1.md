@@ -114,3 +114,70 @@ Java code goes from source code (`.java`) to the compiler, which produces byteco
 Errors usually show up at two moments: at compile time or at runtime.
 
 Compilation errors can be lexical, syntactic or semantic.
+
+| Error moment | When | Example |
+| :--- | :--- | :--- |
+| Compile time | Before running; the compiler stops and warns | Missing `;`, misspelled keyword |
+| Runtime | While the program runs; in Java, exceptions | Unexpected input data |
+
+| Compilation analysis | Checks | Typical error |
+| :--- | :--- | :--- |
+| Lexical | Groups characters into tokens | Misspelled or split word |
+| Syntactic | Language structure | Missing identifier, brace or parenthesis |
+| Semantic | Whether combinations make sense | Using a variable without a valid value |
+
+## Solved Exercise: perimeter of a circle
+
+Pólya applied:
+1. **Understand:** we need the radius; the result is a length.
+2. **Plan:** input radius → process `2 · π · radius` → output perimeter.
+3. **Carry out:** `radius = 5` → `perimeter = 2 * 3.1416 * 5 = 31.416`.
+4. **Review:** if the result were 0 with radius 5, something is wrong.
+
+Pseudocode:
+```
+start
+    read radius
+    assign perimeter = 2 * 3.1416 * radius
+    write perimeter
+end
+```
+
+Flowchart: `Start → Read radius → perimeter = 2·π·radius → Write perimeter → End`
+
+Java:
+```java
+public class Perimeter {
+    public static void main(String[] args) {
+        final double PI = 3.1416;
+        double radius = 5;
+        double perimeter = 2 * PI * radius;
+        System.out.println(perimeter); // 31.416
+    }
+}
+```
+
+## Cheat Sheet
+
+| Concept | Key point |
+| :--- | :--- |
+| Data → information → knowledge → wisdom | red → red traffic light → my car is approaching → I must stop |
+| Data cycle | Input, process, output, feedback |
+| Variable vs constant | Can change vs `final` |
+| Identifier, type, value | `int students = 28;` |
+| Pólya | Understand, plan, carry out, review |
+| Algorithm | Ordered steps: input → process → output |
+| Programs | Data types + algorithms |
+| Java flow | `.java` → compiler → `.class` (bytecode) → JVM |
+| Errors | Compile time (lexical, syntactic, semantic) vs runtime |
+
+## Exam Checklist
+- [ ] Explain data, information, knowledge and wisdom with your own example.
+- [ ] Identify input, process, output and feedback in a case.
+- [ ] Tell variables from constants and point out identifier, type and value.
+- [ ] Spot valid and invalid identifiers (`1age`, `final price`, `class`).
+- [ ] Apply Pólya's four steps to a simple problem.
+- [ ] Draw a flowchart and write pseudocode for a simple algorithm.
+- [ ] Explain every part of a Hello World program in Java.
+- [ ] Distinguish source code, bytecode and the JVM.
+- [ ] Classify compile-time vs runtime errors and the three compile analyses.
