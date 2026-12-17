@@ -9,8 +9,7 @@
 - Functional dependencies
 - Second normal form (2NF)
 - Third normal form (3NF)
-- Boyce-Codd normal form (BCNF)
-- Fourth normal form (4NF), 5NF and 6NF
+- Beyond 3NF (scope of this unit)
 - Cheat sheet
 - Practice exercises (solved)
 
@@ -30,9 +29,10 @@ The formal rules are the **normal forms**. There are six, plus Boyce-Codd. When 
 | First normal form | 1NF |
 | Second normal form | 2NF |
 | Third normal form | 3NF |
-| Boyce-Codd normal form | BCNF |
 
 In practice only the first three are usually applied: a database in **3NF** is considered correctly designed. Real-world cases don't always allow a perfect design, and normalizing adds tables. If the first three rules aren't met, the application using the database has to deal with redundant data and inconsistent dependencies itself.
+
+> **Scope note:** I'm aware that normalization goes further than 3NF (Boyce-Codd, 4NF, 5NF and 6NF). Following the teacher's guidance, in this unit we only work up to **3NF**, so these notes stop there.
 
 ## Anomalies
 
@@ -128,73 +128,9 @@ ENROLMENTS (module_code → MODULES, NIA → STUDENTS, grade, sitting)
 
 A database is in a normal form when **all** its tables are.
 
-## Boyce-Codd normal form (BCNF)
+## Beyond 3NF
 
-An extension of 3NF, also called "3.5 normal form".
-
-A table is in **BCNF** if:
-
-- It is in 3NF.
-- For every dependency **A → B**, A is a **superkey**.
-
-In plain words: in a dependency A → B, A can't be a non-prime attribute if B is a prime attribute (part of the key).
-
-### Example
-
-| NIA | module | teacher |
-|---|---|---|
-| 0011 | PRG | Teacher 1 |
-| 0011 | BDD | Teacher 2 |
-| 0012 | PRG | Teacher 3 |
-
-- A student can take several modules, and each module is assigned a teacher.
-- A module can have several teachers (PRG has two), but a teacher teaches only one module.
-- Primary key: `(NIA, module)`.
-- There is also the dependency **teacher → module**.
-
-The table is in 1NF, 2NF and 3NF, but **not in BCNF**: `module` is part of the key and it depends on `teacher`, which is not a superkey.
-
-Fix: split it into two tables.
-
-```text
-STUDENT_TEACHER (NIA, teacher)
-TEACHER (teacher, module)
-```
-
-## Fourth normal form (4NF)
-
-4NF deals with **multivalued dependencies**, which need at least three columns.
-
-Example: students enrol in modules and also say which programming languages they'd like to learn. Student 0011 takes PRG and BDD and wants Java and C#. Since module and language are independent, every module gets combined with every language:
-
-| NIA | module | language |
-|---|---|---|
-| 0011 | PRG | Java |
-| 0011 | PRG | C# |
-| 0011 | BDD | Java |
-| 0011 | BDD | C# |
-
-That's unnecessary repetition and a source of anomalies.
-
-A table is in **4NF** if:
-
-- It is in BCNF.
-- It has no multivalued dependency.
-
-Fix: split into two tables.
-
-```text
-STUDENT_MODULE (NIA, module)
-STUDENT_LANGUAGE (NIA, language)
-```
-
-If a table has both a functional and a multivalued dependency, the functionally dependent columns go to one table and each multivalued group to its own table.
-
-## 5NF and 6NF
-
-- **5NF:** the table is in 4NF and can't be split into smaller tables without losing data.
-- **6NF:** not standardized yet.
-- In real projects, 5NF and 6NF are rarely applied.
+Higher normal forms exist (BCNF, 4NF, 5NF and 6NF), but under the teacher's guidance this unit only goes as far as **3NF**. A database in 3NF is the target for every exercise in these notes.
 
 ## Cheat sheet
 
@@ -203,8 +139,6 @@ If a table has both a functional and a multivalued dependency, the functionally 
 | **1NF** | Atomic values, unique rows | Move repeating groups to a new table (composite key) |
 | **2NF** | 1NF + no partial dependency on a composite key | Move attributes that depend on part of the key |
 | **3NF** | 2NF + no dependency between non-key attributes | Move transitive attributes to a new table |
-| **BCNF** | 3NF + every determinant is a superkey | Split the table around the extra dependency |
-| **4NF** | BCNF + no multivalued dependency | One table per independent multivalued fact |
 
 Quick tests:
 
