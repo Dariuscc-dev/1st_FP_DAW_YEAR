@@ -44,7 +44,7 @@ public class focusOnObjects {
 }
 	
 class LightBulb {
-	String state;
+	String state = "Not defined";
 	
 	public void turnOn() {
 		state = "Turned On";
