@@ -245,3 +245,151 @@ public class Hello {
 javac Hello.java
 java Hello
 ```
+
+## Detailed Notes (from the updated class presentation)
+The teacher updated the Unit 2 slides after the notes above were written. This part covers what changed or was added.
+
+**Main change:** VS Code's Java setup is no longer explained by editing `java.home` in `settings.json`. The current slides use the **Java: Configure Java Runtime** command. The `java.home` sections above show the older method.
+
+### Java Platform: Details Added
+- Java is both a **programming language** and a **platform**.
+- The same bytecode can run on any operating system that has a compatible JVM.
+- To develop, install a **JDK**: it already includes what you need to compile and run. In modern versions you don't need a separate JRE to start programming.
+- On Linux, the install path depends on the distribution and the JDK version. List the installed JDKs with:
+
+```bash
+ls /usr/lib/jvm/
+```
+
+### Workspaces in VS Code
+- The simplest way to work is to open one folder: *File > Open Folder*.
+- You can also work with several folders at once and save them in a `.code-workspace` file.
+- If a user setting and a workspace setting conflict, the workspace one normally wins.
+
+### Java Extension Pack
+It installs several extensions together, so you don't need to add them one by one. The updated list includes **Gradle for Java**, which helps you work with Gradle projects (build automation and dependency management).
+
+### Checking That VS Code Detects Java
+1. Install the JDK and the Java Extension Pack, then open VS Code.
+2. Press `Ctrl+Shift+P` to open the Command Palette.
+3. Type and select **Java: Configure Java Runtime**.
+4. Check the detected JDKs and the version your project uses.
+
+If the JDK shows up correctly, you don't need to set its path by hand.
+
+**If it doesn't show up:**
+- Run `java --version` and `javac --version` to check that Java is installed.
+- Check that the Java Extension Pack is installed and enabled.
+- Review the detected runtimes in **Java: Configure Java Runtime**.
+- If needed, point to an existing installation or review the environment configuration.
+
+**Exam distinction:** the Java configuration of the **operating system** (`JAVA_HOME`, `PATH`) is not the same as the Java configuration of the **project** in VS Code.
+
+### First Program in VS Code
+1. Create a folder called `FirstProgram` and open it with *File > Open Folder*.
+2. Create `Hello.java` with a class called `Hello` and a `main` method.
+3. Write the print statements, save and click **Run**.
+
+- A **snippet** is a code template the editor inserts so you don't have to type the structure by hand.
+- The file name must match the public class name: `Hello` goes in `Hello.java`.
+- In the classic process you compile first and run afterwards. **Run** automates both steps.
+
+### Debugging in VS Code
+**Debugging** means watching and controlling how a program runs, to understand its behavior and find errors.
+
+```java
+public class Debugging {
+    public static void main(String[] args) {
+        int price = 100;
+        int discount = 20;
+        int total = price - discount;
+        System.out.println(total);   // 80
+    }
+}
+```
+
+1. Click the left margin of an executable line to set a **breakpoint**.
+2. Start with **Debug** or `F5`.
+3. The program stops **before** running that line.
+4. Check the variables and move forward one instruction at a time.
+
+| Key | What it does |
+|---|---|
+| `F5` | Continues to the next breakpoint or to the end |
+| `F10` | Runs the next instruction without entering the methods it calls |
+
+You can also start debugging without a breakpoint.
+
+### Installing Eclipse
+1. Go to the official site: `https://www.eclipse.org/downloads/`.
+2. Download **Eclipse Installer** for your operating system and run it.
+3. Select **Eclipse IDE for Java Developers** (it includes the JDT tools).
+4. Check that Eclipse has a compatible JVM to start, and choose the working JDK when needed.
+5. Choose the install folder, accept the licenses and finish.
+6. Open Eclipse and select the workspace folder.
+
+**It works if you can:** open the Java perspective, create a Java project, create a class and run a program.
+
+### Projects, Modules and Packages in Eclipse
+- A **project** groups related resources: code, documentation, folders, configuration files and images.
+- When you create it, check which JDK it will use and keep source files separate from compiled files.
+- A **module** organizes a Java application and declares relationships between its parts. The first exercises don't need it, so choose **Don't Create** for `module-info.java`.
+- A **package** groups related classes. For the first exercise you can use the default package.
+- If you can't see a view, open it with *Window > Show View*.
+
+### Updated Workflow and Troubleshooting
+**Install JDK → Check configuration (JDK detected, commands available) → Open editor or IDE → Create project → Create class → Compile → Run → Debug → Fix**
+
+| Problem | What to check |
+|---|---|
+| `java` is not recognized | Java is installed and `PATH` lets the system find `java` |
+| `javac` is not recognized | A JDK is installed and the system can find its compiler |
+| VS Code doesn't detect Java | Java Extension Pack, then **Java: Configure Java Runtime** |
+| `main` is missing | The class has a valid `main` method, or generate it with the editor |
+| Breakpoint doesn't activate | You started **Debug** (not Run) and the line is really executed |
+| Messy project | Which folder or project is open, and where the source and compiled files are |
+
+## Cheat Sheet
+| I want to... | Answer |
+|---|---|
+| Run bytecode | `java Hello` (JVM) |
+| Compile source code | `javac Hello.java` (JDK) |
+| Check the installation | `java --version` and `javac --version` |
+| List the JDKs on Linux | `ls /usr/lib/jvm/` |
+| Tell the system where the JDK is | `JAVA_HOME` |
+| Use `java` and `javac` from any folder | Add the JDK's `bin` folder to `PATH` |
+| Open the Command Palette | `Ctrl+Shift+P` |
+| See which JDK VS Code uses | **Java: Configure Java Runtime** |
+| Run / debug in VS Code | `Ctrl+F5` / `F5` |
+| Run / debug in Eclipse | `Ctrl+F11` / `F11` |
+| Show a hidden view in Eclipse | *Window > Show View* |
+
+## Solved Exercises
+
+### 1. `java` works but `javac` doesn't
+**What is happening?** The system can run bytecode but can't find the compiler. Either there is no full JDK or `PATH` is not set correctly. Install a JDK, check `PATH` and run `javac --version` again.
+
+### 2. VS Code doesn't detect the JDK
+**What do you check, in order?** `java --version` and `javac --version` in a terminal, then the Java Extension Pack, then **Java: Configure Java Runtime**.
+
+### 3. Predict what the debugger shows
+In the `Debugging` example, there is a breakpoint on `int total = price - discount;`.
+
+- **When it stops:** `price` is 100 and `discount` is 20. `total` has no value yet, because the program stops before running that line.
+- **After pressing `F10`:** `total` is 80.
+
+### 4. VS Code or Eclipse?
+**Which one is better?** Neither in absolute terms. VS Code is a light editor that needs extensions for Java. Eclipse is a full IDE with the Java tools included. Justify the choice by the project, the team and the needs.
+
+## Exam Checklist
+- [ ] Tell apart source code, bytecode and execution on the JVM.
+- [ ] Define JVM, JRE, JDK, SDK and API in one sentence each.
+- [ ] Match Java SE, EE and ME with their use, and explain that OpenJDK is an official implementation.
+- [ ] Order the steps to install the JDK on Windows and Linux.
+- [ ] Explain what `JAVA_HOME` and `PATH` do.
+- [ ] Justify why VS Code can be used for Java even though it isn't a classic IDE.
+- [ ] Check which JDK VS Code uses, and tell the system configuration apart from the project configuration.
+- [ ] Explain user settings vs workspace settings and which one has priority.
+- [ ] Define workspace, perspective, view and editor in Eclipse.
+- [ ] Tell apart Run and Debug, and explain what a breakpoint does.
+- [ ] Diagnose the common errors in the troubleshooting table.
