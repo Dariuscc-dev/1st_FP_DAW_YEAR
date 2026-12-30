@@ -222,3 +222,25 @@ Normalization check:
 | 3NF | No non-key attribute depends on another non-key attribute |
 
 The tables come out of the transformation already in 3NF, so nothing has to be split.
+
+-----------------------------------
+
+### Case study: teachers, modules and students
+
+Task: turn this E/R diagram into the relational model and normalize it up to 3NF.
+
+<img width="1000" height="540" alt="E/R diagram: teachers teach modules, students enrol in modules, a student represents other students" src="https://github.com/user-attachments/assets/667c0004-b76c-442a-bc31-815efc4a592a" />
+
+My solution:
+
+<img width="900" height="400" alt="Normalized tables: TEACHERS, TOWN, PHONE, MODULES, ENROLMENT and STUDENT" src="https://github.com/user-attachments/assets/fba943bd-2375-4b8c-a51b-313bd7110b42" />
+
+Normalization, step by step:
+
+| Form | What I did |
+|---|---|
+| 1NF | `phone` is multi-valued, so it goes to its own table PHONE. The composite attributes (`address`, `full_name`, `surnames`) are split into simple columns |
+| 2NF | PHONE and ENROLMENT are the only tables with a composite key, and they have no non-key columns, so there are no partial dependencies |
+| 3NF | In TEACHERS, `province` depends on `town`, which is not the key. I moved both to a new table TOWN and left `town` in TEACHERS as a foreign key |
+
+Why `town` is the key of TOWN and not `province`: a town belongs to one province (Campanillas is always in Málaga), but a province has many towns. So `town → province` holds, and `province → town` does not.
