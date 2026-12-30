@@ -491,3 +491,40 @@ The reflexive relationship is solved by propagating the student's own PK under a
 <img width="1594" height="672" alt="image" src="https://github.com/user-attachments/assets/19c451e0-d9f9-4e03-8f89-2ce5104e752a" />
 
 <img width="896" height="1200" alt="image" src="https://github.com/user-attachments/assets/6329c443-13b0-4327-a453-8dff543c65ff" />
+
+-----------------------------------
+
+### Case study: shipping company with customers
+
+Task: turn this E/R diagram into the relational model and normalize it.
+
+<img width="1060" height="680" alt="E/R diagram: customer buys ships, ship hierarchy (cargo and cruise) and cruise cabins" src="https://github.com/user-attachments/assets/97f068c6-89c2-418b-8ef6-c19cc2f1710b" />
+
+It is the same company as in Exercise 1, plus a CUSTOMER entity with a multi-valued phone. The diagram is in Spanish, so the names below are translated.
+
+My solution:
+
+- CUSTOMER (<ins>customer_code</ins>, name)
+- PHONE (<ins>*customer_code*</ins>, <ins>phone</ins>) `customer_code → CUSTOMER`
+- CARGO_SHIP (<ins>ship_no</ins>, *customer_code*, name, build_date, length, tonnage, volume, m2) `customer_code → CUSTOMER`
+- CRUISE_SHIP (<ins>ship_no</ins>, *customer_code*, name, build_date, length, passengers, crew) `customer_code → CUSTOMER`
+- CABIN (<ins>*ship_no*</ins>, <ins>cabin_code</ins>, berths, price) `ship_no → CRUISE_SHIP`
+
+How I got there:
+
+| Element in the diagram | What I did |
+|---|---|
+| Ship hierarchy (cargo / cruise) | Option C: one table per subtype, each with the common attributes of the ship. No supertype table |
+| `buys`, 1:N with the customer side (1,1) | Propagate `customer_code` to the ship side. With option C there is no SHIP table, so the FK goes into both subtype tables |
+| `has`, 1:N between cruise ship and cabin | CABIN takes `ship_no` as part of its PK, because a cabin code can be repeated on different ships |
+| Multi-valued phone | New table PHONE. Its PK is made of both columns |
+
+Normalization check (rules in [unit 5](../unit_5/unit_5.md)):
+
+| Form | Result |
+|---|---|
+| 1NF | The only multi-valued attribute was the phone, and it already has its own table |
+| 2NF | Only PHONE and CABIN have a composite key. PHONE has no other columns, and in CABIN `berths` and `price` depend on the ship and the cabin code together |
+| 3NF | No non-key attribute depends on another non-key attribute |
+
+The tables come out of the transformation already in 3NF, so nothing has to be split.
