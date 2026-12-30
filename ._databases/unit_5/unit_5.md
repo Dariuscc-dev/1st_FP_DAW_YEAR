@@ -181,3 +181,44 @@ ORDER_LINES (order_id, product_id → PRODUCTS, quantity)
 ```
 
 **3. Which anomaly is it?** A new course can't be stored until a student enrols in it → **insertion anomaly**.
+
+## Case Studies
+
+### Case study: shipping company with customers
+
+Task: turn this E/R diagram into the relational model and normalize it.
+
+<img width="1060" height="680" alt="E/R diagram in English: customer buys ships, ship hierarchy (cargo and cruise) and cruise cabins" src="https://github.com/user-attachments/assets/5df1e1f1-7062-41ad-a0f0-f5d94888c3af" />
+
+Original version from class (in Spanish):
+
+<img width="1060" height="680" alt="Original E/R diagram in Spanish: customer buys ships, ship hierarchy (cargo and cruise) and cruise cabins" src="https://github.com/user-attachments/assets/97f068c6-89c2-418b-8ef6-c19cc2f1710b" />
+
+It is the same company as in Exercise 1 of [unit 4](../unit_4/unit_4.md), plus a CUSTOMER entity with a multi-valued phone.
+
+My solution:
+
+- CUSTOMER (<ins>customer_code</ins>, name)
+- PHONE (<ins>*customer_code*</ins>, <ins>phone</ins>) `customer_code → CUSTOMER`
+- CARGO_SHIP (<ins>ship_no</ins>, *customer_code*, name, build_date, length, tonnage, volume, m2) `customer_code → CUSTOMER`
+- CRUISE_SHIP (<ins>ship_no</ins>, *customer_code*, name, build_date, length, passengers, crew) `customer_code → CUSTOMER`
+- CABIN (<ins>*ship_no*</ins>, <ins>cabin_code</ins>, berths, price) `ship_no → CRUISE_SHIP`
+
+How I got there:
+
+| Element in the diagram | What I did |
+|---|---|
+| Ship hierarchy (cargo / cruise) | Option C (unit 4): one table per subtype, each with the common attributes of the ship. No supertype table |
+| `buys`, 1:N with the customer side (1,1) | Propagate `customer_code` to the ship side. With option C there is no SHIP table, so the FK goes into both subtype tables |
+| `has`, 1:N between cruise ship and cabin | CABIN takes `ship_no` as part of its PK, because a cabin code can be repeated on different ships |
+| Multi-valued phone | New table PHONE. Its PK is made of both columns |
+
+Normalization check:
+
+| Form | Result |
+|---|---|
+| 1NF | The only multi-valued attribute was the phone, and it already has its own table |
+| 2NF | Only PHONE and CABIN have a composite key. PHONE has no other columns, and in CABIN `berths` and `price` depend on the ship and the cabin code together |
+| 3NF | No non-key attribute depends on another non-key attribute |
+
+The tables come out of the transformation already in 3NF, so nothing has to be split.
